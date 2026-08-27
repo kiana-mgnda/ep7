@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Chelle 💗</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      background-color: #fbcfe8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card-container {
+      background: linear-gradient(135deg, #fff0f6 0%, #fbcfe8 100%);
+      border: 8px solid #ffffff;
+      border-radius: 30px;
+      box-shadow: 0 15px 30px rgba(225, 29, 72, 0.2);
+      width: 100%;
+      max-width: 700px;
+      min-height: 450px;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+    .split-layout {
+      display: flex;
+      width: 100%;
+      flex-direction: row;
+    }
+    @media (max-width: 600px) {
+      .split-layout {
+        flex-direction: column;
+      }
+    }
+    .panel-left, .panel-right {
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .panel-left {
+      border-right: 2px dashed #f472b6;
+    }
+    h1, h2 {
+      color: #be185d;
+      margin-bottom: 15px;
+    }
+    .pin-display {
+      font-size: 28px;
+      letter-spacing: 12px;
+      margin: 15px 0;
+      color: #db2777;
+      background: #ffffff;
+      padding: 10px 20px;
+      border-radius: 15px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+      min-width: 160px;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn-key {
+      background: #f472b6;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #db2777;
+      transition: all 0.1s ease;
+    }
+    .btn-key:active {
+      transform: translateY(4px);
+      box-shadow: none;
+    }
+    .gift-btn {
+      background: #ffffff;
+      border: 3px solid #f472b6;
+      border-radius: 20px;
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 16px;
+      color: #be185d;
+      cursor: pointer;
+      width: 85%;
+      transition: transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: bold;
+    }
+    .gift-btn:hover {
+      transform: scale(1.05);
+      background: #fdf2f8;
+    }
+    .music-btn {
+      background: #f472b6;
+      color: white;
+      border: 3px solid #db2777;
+    }
+    .restart-btn {
+      background: #db2777;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 4px 0 #9d174d;
+    }
+    .restart-btn:active {
+      transform: translateY(4px);
+      box-shadow: none;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .letter-text {
+      color: #831843;
+      font-size: 14px;
+      line-height: 1.6;
+      max-height: 280px;
+      overflow-y: auto;
+      text-align: left;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      white-space: pre-line;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <!-- SCREEN 1: PASSCODE ENTRY -->
+    <div id="screen-pin" class="split-layout">
+      <div class="panel-left">
+        <div style="font-size: 60px;">🐻💕</div>
+        <h2>Hi Chelle!</h2>
+        <p style="color: #db2777;">I love you</p>
+      </div>
+      <div class="panel-right">
+        <h2>The Password Is Your Birthday</h2>
+        <div id="pinDisplay" class="pin-display">****</div>
+        <div class="keypad">
+          <button class="btn-key" onclick="pressKey('1')">1</button>
+          <button class="btn-key" onclick="pressKey('2')">2</button>
+          <button class="btn-key" onclick="pressKey('3')">3</button>
+          <button class="btn-key" onclick="pressKey('4')">4</button>
+          <button class="btn-key" onclick="pressKey('5')">5</button>
+          <button class="btn-key" onclick="pressKey('6')">6</button>
+          <button class="btn-key" onclick="pressKey('7')">7</button>
+          <button class="btn-key" onclick="pressKey('8')">8</button>
+          <button class="btn-key" onclick="pressKey('9')">9</button>
+          <div></div>
+          <button class="btn-key" onclick="pressKey('0')">0</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: ERROR -->
+    <div id="screen-error" class="panel-left hidden" style="width: 100%;">
+      <div style="font-size: 60px;">🥺</div>
+      <h2>That is wrong sis!</h2>
+      <button class="restart-btn" onclick="resetPin()">RESTART</button>
+    </div>
+
+    <!-- SCREEN 3: SUCCESS & OPTIONS -->
+    <div id="screen-success" class="split-layout hidden">
+      <div class="panel-left">
+        <div style="font-size: 60px;">🥰</div>
+        <h2>Its Correct!</h2>
+        <p style="color: #db2777;">I have something for you Honeybunch!</p>
+      </div>
+      <div class="panel-right">
+        <h2>Choose one!</h2>
+        <button class="gift-btn" onclick="showGift('hug')">💖 A Big Hug</button>
+        <button class="gift-btn" onclick="showGift('letter')">✉️ Love Letter</button>
+        <button class="gift-btn" onclick="showGift('flowers')">🌸 Flowers</button>
+        <a href="https://youtu.be/0HhcpvvOgng?si=6vpS-_DW7ZUDRHBE" target="_blank" class="gift-btn music-btn">🎵 Play Landslide - Fleetwood Mac</a>
+      </div>
+    </div>
+
+    <!-- GIFT 1: HUG -->
+    <div id="gift-hug" class="panel-left hidden" style="width: 100%;">
+      <div style="font-size: 80px;">🫂</div>
+      <h2>A big big hug for you!!</h2>
+      <button class="restart-btn" onclick="backToGifts()">Back</button>
+    </div>
+
+    <!-- GIFT 2: LETTER -->
+    <div id="gift-letter" class="panel-left hidden" style="width: 100%;">
+      <div class="letter-text">
+<strong>Ep07- somewhere along the way</strong>
+
+Hello'ed,
+
+I sometimes wonder when exactly we became this close kasi im not quite sure if close na tayo bata pa lang or nung 2024. There wasn't one specific moment na masasabi kong "ay close na kami" kasi para siyang somewhere along the way. We just suddenly became closer without even knowing it parang nag enjoy lang tayo.
+
+At first, we were just cousins, yung tipong magkikita lang tayo if may fam reunion or kaya if may gagawin lang si daddy dyan and isasama niya ako, talk sometimes lang. Then little by little, we started talking more, sharing more stuffs, laughing about random moments, and nagkakaroon na rin tayo ng inside jokes.
+
+And honestly im happy that it happened.
+
+I dont exactly know what and when it changed, but im thankful na somewhere along the way, you became someone na i could talk to, laugh with, and someone i could trust. You became more than my cousin—you became someone I consider one of my loved and closest people.
+
+Its funny how friendships and relationships with each other can grow without us noticing. One day we are just casually talking and I suddenly realized na wait you become such a big part of my life.  
+
+Im grateful for every little moments that brought us here. Kahit yung randomness, chika, jokes, and simpleng tampuhan. Somehow those extraordinary moments became memories that i genuinely treasures.
+
+Im thankful that life gives us the chance to be more more close, even if it happened later than i wish it did. Maybe we didn't experience everything together when we were younger, but marami din tayong time ngayon to make new moments and memories na worth i cherish.
+
+There are still places na hindi pa natin napupuntahan, mga bagay na di pa natin na ttry, mga conversations na hindi pa natin napag uusapan, and mga memories na hindi pa natin nagagawa. And to be honest, im excited for them.
+
+Maybe ayun yung nagpapa special sa relationship natin. Marami man tayong na missed na opportunity nung kabataan natin pero marami pang years ahead of us to make new things.
+
+Thank you for being part of my life.
+
+Maybe we didn't get close agad.
+But somewhere along the way our paths crossed and found each other.
+
+And I hope no matter how life changes, we never stop finding our way back to each other.
+
+Totoo nga yung sinasabi nila na cousin's friendship really hits different.
+
+ILOVEYOU!💗
+      </div>
+      <button class="restart-btn" onclick="backToGifts()">Back</button>
+    </div>
+
+    <!-- GIFT 3: FLOWERS -->
+    <div id="gift-flowers" class="panel-left hidden" style="width: 100%;">
+      <div style="font-size: 80px;">💐</div>
+      <h2>And of course, flowers for you!</h2>
+      <p style="color: #db2777; font-size: 20px; font-weight: bold; margin-top: 10px;">HAPPY BIRTHDAY CHELLE!</p>
+      <button class="restart-btn" onclick="backToGifts()">Back</button>
+    </div>
+  </div>
+
+  <script>
+    // Password set to 0831
+    const CORRECT_PIN = "0831"; 
+    let currentInput = "";
+
+    function pressKey(num) {
+      if (currentInput.length < 4) {
+        currentInput += num;
+        updateDisplay();
+      }
+      if (currentInput.length === 4) {
+        setTimeout(checkPin, 300);
+      }
+    }
+
+    function updateDisplay() {
+      let display = currentInput + "*".repeat(4 - currentInput.length);
+      document.getElementById("pinDisplay").innerText = display;
+    }
+
+    function checkPin() {
+      document.getElementById("screen-pin").classList.add("hidden");
+      if (currentInput === CORRECT_PIN) {
+        document.getElementById("screen-success").classList.remove("hidden");
+      } else {
+        document.getElementById("screen-error").classList.remove("hidden");
+      }
+    }
+
+    function resetPin() {
+      currentInput = "";
+      updateDisplay();
+      document.getElementById("screen-error").classList.add("hidden");
+      document.getElementById("screen-pin").classList.remove("hidden");
+    }
+
+    function hideAllGifts() {
+      document.getElementById("gift-hug").classList.add("hidden");
+      document.getElementById("gift-letter").classList.add("hidden");
+      document.getElementById("gift-flowers").classList.add("hidden");
+    }
+
+    function showGift(type) {
+      document.getElementById("screen-success").classList.add("hidden");
+      hideAllGifts();
+      document.getElementById("gift-" + type).classList.remove("hidden");
+    }
+
+    function backToGifts() {
+      hideAllGifts();
+      document.getElementById("screen-success").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
